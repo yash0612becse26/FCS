@@ -1,0 +1,80 @@
+Practical 1
+
+Aim: (a) Installation, configuration and customisation of Linux on a virtual machine. (b) Introduction to the GCC compiler: basics, compilation and execution of a program. (c) Time stamping and automating the execution using a makefile.
+
+Description: (a) Ubuntu is installed in Oracle VirtualBox (RAM, VDI disk, ISO boot, user setup) and the installation is verified with lsb_release, uname, hostnamectl, whoami and date. (b) GCC turns C source into a binary in four stages (preprocessing, compilation, assembly, linking); hello.c is compiled with gcc -Wall -c, linked with gcc -o and run. (c) touch and stat show and change file time stamps, and make rebuilds only the files that changed, using the makefile for main.c, add.c, sub.c, mul.c and calc.h.
+
+Files: hello.c, main.c, add.c, sub.c, mul.c, calc.h, makefile, practical1.sh
+
+Output:
+(a) Installation, configuration & customisation of Linux
+$ lsb_release -a 2>/dev/null || head -4 /etc/os-release
+Distributor ID: Ubuntu
+Description:    Ubuntu 24.04.5 LTS
+Release:        24.04
+Codename:       noble
+
+$ uname -a
+Linux vm 6.18.44-fc-v880 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+
+$ whoami; date
+root
+Fri Nov 27 06:44:05 UTC 2026
+
+(b) GCC compilation & execution
+$ gcc --version | head -1
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+$ gcc -Wall -c hello.c        # compile to object file hello.o
+$ gcc hello.o -o hello        # link
+$ ./hello
+Hello, GCC!
+
+$ ls -l hello.c hello.o hello
+-rwxr-xr-x 1 root root 15960 Nov 27 06:44 hello
+-rw-r--r-- 1 root root    81 Nov 27 06:44 hello.c
+-rw-r--r-- 1 root root  1496 Nov 27 06:44 hello.o
+
+(c) Time stamping & automating execution using a makefile
+$ touch File2.txt
+$ stat File2.txt | tail -5
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-11-27 06:44:06.018926044 +0000
+Modify: 2026-11-27 06:44:06.018926044 +0000
+Change: 2026-11-27 06:44:06.018926044 +0000
+ Birth: 2026-11-27 06:44:06.018926044 +0000
+
+$ touch -m -t 202210181920.10 File2.txt     # set modify time manually
+$ stat File2.txt | tail -5
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-11-27 06:44:06.018926044 +0000
+Modify: 2022-10-18 19:20:10.000000000 +0000
+Change: 2026-11-27 06:44:06.022926044 +0000
+ Birth: 2026-11-27 06:44:06.018926044 +0000
+
+$ cat makefile
+test.exe: main.o add.o sub.o mul.o
+        gcc -o test.exe main.o add.o sub.o mul.o
+%.o: %.c calc.h
+        gcc -Wall -c $<
+clean:
+        rm -f *.o test.exe
+
+$ make
+gcc -Wall -c main.c
+gcc -Wall -c add.c
+gcc -Wall -c sub.c
+gcc -Wall -c mul.c
+gcc -o test.exe main.o add.o sub.o mul.o
+
+$ ./test.exe
+add = 16
+sub = 8
+mul = 48
+
+$ touch mul.c && make        # only mul.o is rebuilt
+gcc -Wall -c mul.c
+gcc -o test.exe main.o add.o sub.o mul.o
+
+$ make clean
+rm -f *.o test.exe

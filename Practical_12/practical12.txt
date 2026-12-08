@@ -1,0 +1,23 @@
+Practical 12
+
+Aim: To understand the concept of virtualization by creating and using a virtual machine in a virtualization environment (Ubuntu on Oracle VirtualBox).
+
+Description: Virtualization lets one physical computer run several virtual machines, each with its own OS, CPU, RAM, storage and network (Physical computer > VirtualBox > Virtual machine > Ubuntu Linux). A VM named Ubuntu-Lab (Linux, Ubuntu 64-bit, 2048 MB RAM, 20 GB dynamically allocated VDI disk) is created in VirtualBox, Ubuntu is installed from the ISO, and basic commands are run inside it.
+
+Files: practical12.sh
+
+Output:
+Observation:
+1  Virtualization software   Oracle VirtualBox
+2  Virtual machine name      Ubuntu-Lab
+3  Guest operating system    Ubuntu Linux
+4  RAM allocated             2 GB
+5  Virtual disk              20 GB
+6  Directory created         lab
+7  File created              test.txt
+8  File content              Virtualization Lab
+
+$ cat test.txt
+Virtualization Lab
+
+Result: A virtual machine named Ubuntu-Lab was successfully created using VirtualBox. Ubuntu Linux was installed and basic Linux operations were performed inside the virtual machine, so the concept of virtualization was demonstrated.

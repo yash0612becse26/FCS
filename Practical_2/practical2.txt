@@ -1,0 +1,48 @@
+Practical 2
+
+Aim: To use the basic commands of the Linux OS: navigation (ls, cd), file manipulation (cp, mv, rm), viewing (cat, less), whereis and whatis, with their options.
+
+Description: A workspace ~/linux_lab is created, two lines are written to sample.txt with redirection (> and >>), the file is copied (cp -v) and renamed (mv -v), viewed with cat -n and less, the command locations are found with whereis and whatis, and the workspace is removed with rm -r. Options used: ls -l -a -h -R, cp -r -i -v, mv -i -f -v, rm -r -f -i, cat -n -b, whereis -b -m -s.
+
+Files: practical2.sh
+
+Output:
+$ pwd
+/root/fcs_lab
+$ mkdir -p ~/linux_lab/docs
+$ cd ~/linux_lab
+$ echo "Line 1: Linux system administration" > sample.txt
+$ echo "Line 2: Command line interface basics" >> sample.txt
+$ ls -la
+total 16
+drwxr-xr-x 3 root root 4096 Nov 27 06:44 .
+drwx------ 7 root root 4096 Nov 27 06:44 ..
+drwxr-xr-x 2 root root 4096 Nov 27 06:44 docs
+-rw-r--r-- 1 root root   74 Nov 27 06:44 sample.txt
+
+$ cp -v sample.txt docs/sample_backup.txt
+'sample.txt' -> 'docs/sample_backup.txt'
+$ mv -v sample.txt primary.txt
+renamed 'sample.txt' -> 'primary.txt'
+$ cat -n primary.txt
+     1  Line 1: Linux system administration
+     2  Line 2: Command line interface basics
+
+$ head -n 3 /etc/passwd        # (less /etc/passwd opens a pager)
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+
+$ whereis ls
+ls: /usr/bin/ls
+$ whatis cat
+cat: nothing appropriate.
+$ whatis less
+less: nothing appropriate.
+
+$ cd ~
+$ rm -rv ~/linux_lab
+removed '/root/linux_lab/docs/sample_backup.txt'
+removed directory '/root/linux_lab/docs'
+removed '/root/linux_lab/primary.txt'
+removed directory '/root/linux_lab'

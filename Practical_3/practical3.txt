@@ -1,0 +1,45 @@
+Practical 3
+
+Aim: To execute the directory-oriented commands cd, pwd, mkdir and rmdir and their options.
+
+Description: pwd prints the working directory (-L logical, -P physical, which resolves symbolic links). cd moves between directories (cd .., cd -, cd ~, cd /). mkdir -p creates nested directories and -m sets permissions at creation. rmdir -p removes an empty directory and its empty parents, and refuses to remove a directory that has files in it.
+
+Files: practical3.sh
+
+Output:
+$ mkdir ~/dir_lab && cd ~/dir_lab && pwd
+/root/dir_lab
+$ mkdir -pm 755 app/build/logs/2026
+$ ls -lR app
+app:
+total 4
+drwxr-xr-x 3 root root 4096 Nov 27 06:44 build
+
+app/build:
+total 4
+drwxr-xr-x 3 root root 4096 Nov 27 06:44 logs
+
+app/build/logs:
+total 4
+drwxr-xr-x 2 root root 4096 Nov 27 06:44 2026
+
+app/build/logs/2026:
+total 0
+
+$ cd app/build && pwd
+/root/dir_lab/app/build
+$ cd -
+/root/dir_lab
+$ cd .. 2>/dev/null; cd ~/dir_lab; pwd
+/root/dir_lab
+$ mkdir -p /tmp/real_dir && ln -s /tmp/real_dir ~/link_dir
+$ cd ~/link_dir && pwd -L && pwd -P
+/root/link_dir
+/tmp/real_dir
+$ cd ~/dir_lab
+$ mkdir -p grandparent/parent/nested
+$ rmdir -pv grandparent/parent/nested
+rmdir: removing directory, 'grandparent/parent/nested'
+rmdir: removing directory, 'grandparent/parent'
+rmdir: removing directory, 'grandparent'
+$ cd ~ && rm -rf ~/dir_lab ~/link_dir /tmp/real_dir

@@ -1,0 +1,69 @@
+Practical 8
+
+Aim: To learn and execute basic Linux command-line operations for file management, directory navigation, file viewing and obtaining command help through the terminal.
+
+Description: A folder structure is built with mkdir -p and touch, files are filled with echo and redirection, copied with cp, moved and renamed with mv, and listed with ls -R and ls -l. Contents are viewed with cat -n, head and tail (and less for long files). Help is obtained with whatis, --help, man and man -k. The lab folder is then removed with rm -r.
+
+Files: practical8.sh
+
+Output:
+$ mkdir -p ~/cli_lab/notes ~/cli_lab/data
+$ cd ~/cli_lab
+$ touch notes/day1.txt notes/day2.txt data/dataset1.csv
+$ ls -R
+.:
+data
+notes
+
+./data:
+dataset1.csv
+
+./notes:
+day1.txt
+day2.txt
+
+$ echo "Linux CLI Fundamentals - Day 1 Notes" > notes/day1.txt
+$ echo "Linux CLI Fundamentals - Day 2 Notes" > notes/day2.txt
+$ cp notes/day1.txt notes/day1_backup.txt
+$ mv notes/day1_backup.txt data/
+$ mv notes/day2.txt notes/day2_archived.txt
+$ ls -l notes data
+data:
+total 4
+-rw-r--r-- 1 root root  0 Nov 27 06:44 dataset1.csv
+-rw-r--r-- 1 root root 37 Nov 27 06:44 day1_backup.txt
+
+notes:
+total 8
+-rw-r--r-- 1 root root 37 Nov 27 06:44 day1.txt
+-rw-r--r-- 1 root root 37 Nov 27 06:44 day2_archived.txt
+
+$ cat -n notes/day1.txt notes/day2_archived.txt
+     1  Linux CLI Fundamentals - Day 1 Notes
+     2  Linux CLI Fundamentals - Day 2 Notes
+
+$ head -n 3 /etc/passwd; tail -n 3 /etc/passwd
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+messagebus:x:100:101::/nonexistent:/usr/sbin/nologin
+polkitd:x:997:997:User for polkitd:/:/usr/sbin/nologin
+claude:x:999:1001::/home/claude:/bin/bash
+
+$ whatis cp
+cp: nothing appropriate.
+
+$ cp --help | head -4
+Usage: cp [OPTION]... [-T] SOURCE DEST
+  or:  cp [OPTION]... SOURCE... DIRECTORY
+  or:  cp [OPTION]... -t DIRECTORY SOURCE...
+Copy SOURCE to DEST, or multiple SOURCE(s) to DIRECTORY.
+
+$ cd ~ && rm -rv ~/cli_lab
+removed '/root/cli_lab/notes/day2_archived.txt'
+removed '/root/cli_lab/notes/day1.txt'
+removed directory '/root/cli_lab/notes'
+removed '/root/cli_lab/data/dataset1.csv'
+removed '/root/cli_lab/data/day1_backup.txt'
+removed directory '/root/cli_lab/data'
+removed directory '/root/cli_lab'

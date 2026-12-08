@@ -1,0 +1,25 @@
+Practical 9
+
+Aim: To create and manage a GitHub repository and synchronize the local and remote repositories using basic Git commands.
+
+Description: An empty repository github-sync-demo is created on GitHub. The local repository is linked to it with git remote add origin, the commit is published with git push -u origin main, a second copy is made with git clone, a change is pushed from the clone, and the first copy is brought up to date with git pull. git remote -v lists the remotes and git fetch downloads changes without merging. HTTPS pushes need a Personal Access Token (or an SSH key) instead of a password.
+
+Files: practical9.sh
+
+Output:
+$ mkdir ~/github-sync-demo && cd ~/github-sync-demo && git init
+Initialized empty Git repository in /root/github-sync-demo/.git/
+
+$ echo "# GitHub Synchronization Lab" > README.md
+$ echo "console.log('Sync complete!');" > index.js
+$ git add .
+$ git commit -m "feat: Initial project setup"
+[main (root-commit) 9d50c22] feat: Initial project setup
+ 2 files changed, 2 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 index.js
+
+$ git branch -M main
+(Set GH_USER=<your github username> and re-run the script to do the push/clone steps.)
+$ git log --oneline
+9d50c22 feat: Initial project setup

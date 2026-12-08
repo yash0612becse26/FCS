@@ -1,0 +1,29 @@
+Practical 6
+
+Aim: To implement the Linux memory management commands (free, vmstat) and the memory allocation system calls (malloc, sbrk), and to analyse how memory is allocated and used by running processes.
+
+Description: free -h and vmstat show system-wide memory (total, used, free, buff/cache, swap, si/so, bi/bo, cpu). mem_demo.c shows that a small malloc() is served from the heap (the program break moves with brk/sbrk) while a large malloc() is served by mmap at a far-away address. sbrk_demo.c moves the program break by 128 KB, malloc_threshold.c sets M_MMAP_THRESHOLD to 128 KB, and touch_memory.c shows that virtual memory (VIRT) is allocated first and physical memory (RSS) only when it is written (demand paging); inspect it with /proc/PID/maps and pmap.
+
+Files: mem_demo.c, sbrk_demo.c, malloc_threshold.c, touch_memory.c
+
+Output:
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           3.9Gi       265Mi       3.6Gi        12Mi       280Mi       3.6Gi
+Swap:             0B          0B          0B
+
+$ vmstat 1 5
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 3749180  12740 275016    0    0  1267   480  254    3  3  1 95  1  0  0
+ 0  0      0 3749148  12740 275036    0    0     0     0   51   62  0  0 100  0  0  0
+ 0  0      0 3749148  12740 275036    0    0     0     0   14   15  0  0 100  0  0  0
+ 0  0      0 3749148  12740 275036    0    0     0     0    8   11  0  0 100  0  0  0
+ 0  0      0 3749148  12740 275036    0    0     0     0   13   13  0  0 100  0  0  0
+
+$ gcc -Wall mem_demo.c -o mem_demo && ./mem_demo
+heap end before : 0x56037e8a5000
+small block     : 0x56037e8a52a0
+large block     : 0x7fd006eff010
+heap end after  : 0x56037e8c6000
+memory released with free()

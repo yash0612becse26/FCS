@@ -1,0 +1,22 @@
+Practical 11
+
+Aim: To create and configure a cloud-based virtual machine and perform basic Linux operations on it.
+
+Description: A cloud-based VM is a virtual machine hosted on a cloud platform and managed through the Internet. An Ubuntu VM named cloud-lab-vm (Ubuntu boot disk, small machine type, default network) is created in Google Cloud Compute Engine (Navigation menu > Compute Engine > VM Instances > Create Instance) and opened with the SSH button. Then pwd, ls, mkdir, cd, echo, cat, whoami, free -h, df -h and uname -a are run on it.
+
+Files: practical11.sh
+
+Output:
+$ pwd
+$ ls
+$ mkdir cloudlab
+$ cd cloudlab
+$ echo "Cloud Computing Lab" > test.txt
+$ cat test.txt
+Cloud Computing Lab
+$ whoami      -> shows the logged-in user
+$ free -h     -> shows memory usage of the VM
+$ df -h       -> shows disk space
+$ uname -a    -> shows OS and kernel information
+
+Result: A cloud-based Ubuntu Linux virtual machine was successfully created and configured. Basic Linux operations such as creating directories, creating and displaying files, checking memory, checking disk space and viewing system information were performed.

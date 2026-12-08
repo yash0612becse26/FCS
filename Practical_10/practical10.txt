@@ -1,0 +1,30 @@
+Practical 10
+
+Aim: To understand the basic concepts of the cloud computing service models IaaS, PaaS and SaaS and perform a simple cloud-based practical activity.
+
+Description: IaaS (Infrastructure as a Service) rents infrastructure such as virtual machines, storage and networks, for example Google Compute Engine and Amazon EC2. PaaS (Platform as a Service) gives a ready platform to develop and deploy applications without managing servers, for example Google App Engine and Azure App Service. SaaS (Software as a Service) gives complete software over the Internet, for example Gmail, Google Docs and Microsoft 365.
+
+Part A (IaaS): an Ubuntu VM named cloud-lab is created in Google Compute Engine (Compute Engine > VM instances > Create instance) and opened with SSH. Part B (PaaS): Google App Engine is used to deploy an application without managing the server. Part C (SaaS): a document is created, typed and shared in Google Docs.
+
+Files: practical10.sh (commands run on the VM)
+
+Output:
+Commands run on the cloud-lab VM (Part A - IaaS):
+$ pwd
+$ ls
+$ mkdir cloudlab
+$ cd cloudlab
+$ echo "Hello Cloud" > test.txt
+$ cat test.txt
+Hello Cloud
+
+Observation: A virtual machine was successfully created and accessed through the cloud and basic Linux commands were executed (IaaS).
+PaaS: the application can be developed and deployed on the cloud platform without managing the server.
+SaaS: a Google Docs document was created and shared without installing or managing any software.
+
+Difference:
+IaaS  - provides infrastructure                   - Google Compute Engine
+PaaS  - provides a platform to develop apps       - Google App Engine
+SaaS  - provides ready-to-use software            - Google Docs
+
+Result: The IaaS, PaaS and SaaS cloud service models were studied successfully. IaaS was demonstrated by creating a cloud-based virtual machine, while PaaS and SaaS were understood through cloud application platforms and online software services.
